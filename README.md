@@ -35,7 +35,17 @@ Free developer tools and reproducible diagnostics for **Model Context Protocol (
 - [Offline GitHub Action](https://github.com/naief9961-tech/naif-gravity-mcp-diagnostics/blob/main/docs/ERROR-PASSPORT.md): turn sanitized reports into CI evidence without automatic remote probing.
 - [Before/after comparison](https://github.com/naief9961-tech/naif-gravity-mcp-diagnostics#compare-discovery-before-and-after-an-update): compare bounded discovery reports after an integration change.
 
-## A documented diagnostic contribution
+## Verified open-source diagnostic contributions
+
+### WeatherXM WG1200 firmware — December 7, 2026
+
+**Released fix · Issue closed as completed.** NAIF Gravity (`@naief9961-tech`) contributed manual code review and verification of `extract_weather_data()` in [WeatherXM/wg1200-firmware issue #2](https://github.com/WeatherXM/wg1200-firmware/issues/2). The issue concerned a `uint16_t`/`float` type mismatch that could cause the REST API to report wind direction incorrectly as 0° (North).
+
+The WeatherXM maintainer [acknowledged our verification](https://github.com/WeatherXM/wg1200-firmware/issues/2#issuecomment-6949123638) and [confirmed the released fix](https://github.com/WeatherXM/wg1200-firmware/issues/2#issuecomment-7467847133) in [firmware v0.9.3](https://github.com/WeatherXM/wg1200-firmware/releases/tag/v0.9.3): extraction into `uint16_t`, validation of the 0–360° range before conversion, and cardinal-direction calculation. The issue was closed as completed.
+
+Credit for the original root-cause report belongs to `@andrevza`; credit for implementing and releasing the fix belongs to the WeatherXM team. Our contribution was manual diagnostic verification, not authorship of the patch or a claim of WeatherXM endorsement.
+
+### Apache SkyWalking BanyanDB — November 9, 2026
 
 In Apache SkyWalking BanyanDB, [our manual review and isolated reproduction](https://github.com/apache/skywalking-banyandb/pull/1460#issuecomment-6623639937) identified configuration values being read before `.env` was loaded. **wanjinhao1**, the PR author, [corrected the loading order and added regression tests](https://github.com/apache/skywalking-banyandb/pull/1460#issuecomment-6623863250). [PR #1460](https://github.com/apache/skywalking-banyandb/pull/1460) was merged on 9 November 2026.
 
